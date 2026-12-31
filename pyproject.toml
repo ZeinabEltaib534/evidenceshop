@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "evidenceshop"
+version = "0.1.0"
+description = "EvidenceShop dual-agent workflow MVP foundation (Supabase, Pydantic Privacy Gate, LangGraph stubs, Qwen visual guide pipeline)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.7",
+]
+
+[project.optional-dependencies]
+orchestration = [
+    "langgraph>=1.3,<2",
+    "langchain-core>=1.4,<2",
+    "python-dotenv>=1.0",
+]
+llm = [
+    "langchain-google-genai>=4.0,<5",
+    "langchain-tavily>=0.2",
+]
+rag = [
+    "langchain-huggingface>=1.0,<2",
+    "sentence-transformers>=5.0",
+    "transformers>=4.41",
+    "pypdf>=5.0",
+    "langchain-text-splitters>=1.0,<2",
+    "langchain-chroma>=1.0,<2",
+    "reportlab>=4.0",
+]
+notebooks = [
+    "jupyter>=1.0",
+    "ipykernel>=6.0",
+]
+supabase = ["supabase>=2.7"]
+dev = ["pytest>=8.0"]
+team = [
+    "langgraph>=1.3,<2",
+    "langchain-core>=1.4,<2",
+    "langchain-google-genai>=4.0,<5",
+    "langchain-huggingface>=1.0,<2",
+    "sentence-transformers>=5.0",
+    "transformers>=4.41",
+    "pypdf>=5.0",
+    "langchain-text-splitters>=1.0,<2",
+    "langchain-chroma>=1.0,<2",
+    "langchain-tavily>=0.2",
+    "python-dotenv>=1.0",
+    "jupyter>=1.0",
+    "ipykernel>=6.0",
+    "reportlab>=4.0",
+    "pytest>=8.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

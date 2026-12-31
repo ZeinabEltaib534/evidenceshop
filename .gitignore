@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# Environment & secrets
+.env
+.env.local
+
+# Generated media & temp files
+tmp/
+*.mp4
+*.wav
+*.srt
+!tests/fixtures/**
